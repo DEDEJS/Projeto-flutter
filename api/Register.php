@@ -1,9 +1,12 @@
 <?php
 include_once "Config.php";
+include_once "FunctionsDB/Select.php";
+include_once "FunctionsDB/Insert.php";
+include_once "Banco/Banco.php";
 
 class ValidaCadastro {
     public function ValidateName(string $Nome) {
-       if(strlen($Nome) <= 2 || strlen($Nome) >= 50 || !preg_match("/^[\p{L} ]+$/u", $name)) {
+       if(strlen($Nome) <= 2 || strlen($Nome) >= 50 || !preg_match("/^[\p{L} ]+$/u", $Nome)) {
          return "Nome Inválido";
         }  
         return "";
@@ -49,7 +52,24 @@ if (!empty($erroSenha)) {
 }
 
 if (empty($erros)) {
-    echo json_encode(['sucesso' => true]);
+    if ($CheckUser->CheckEmail($_POST['email'] ?? '', $Connection) === false) {
+        $PassHash = password_hash($_POST['password'] ?? '', PASSWORD_DEFAULT);
+        $nomeDoUsuario = $_POST['name'] ?? '';
+        $idDoUsuario = $InsertUser->RegisterUser($_POST['email'] ?? '', $PassHash, $nomeDoUsuario, $Connection);
+
+        echo json_encode([
+            'sucesso' => true,
+            'usuario' => [
+                'id' => $idDoUsuario,
+                'nome' => $nomeDoUsuario
+            ]
+        ]);
+    } else {
+        echo json_encode([
+            'sucesso' => false,
+            'erros' => ['email' => 'E-mail já cadastrado']
+        ]);
+    }
 } else {
     echo json_encode([
         'sucesso' => false,
