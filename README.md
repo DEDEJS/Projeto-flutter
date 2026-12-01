@@ -3,6 +3,11 @@
 Projeto desenvolvido com **Flutter (Dart)** no front-end e **PHP + MySQL** no back-end para gerenciamento de garagem privada e conexão entre amigos.
 
 ---
+# Para Que Serve o PrivateGarage 🚗
+
+• O Problema: Em viagens com dois ou mais carros, paradas imprevistas (abastecer, ir ao banheiro, trânsito) fazem o grupo se separar e depender de mensagens perigosas ao volante para se reencontrar.
+
+• A Solução: Um mapa estilo Google Maps onde apenas amigos conectados veem a localização exata e o veículo uns dos outros em tempo real, garantindo que ninguém fique para trás.
 
 ## 🛠️ Como configurar e rodar o projeto
 
@@ -21,6 +26,18 @@ Existem várias maneiras de integrar o Flutter com PHP. Neste projeto, foi utili
 3. **Banco de Dados (MySQL):**
    * Inicie o módulo **MySQL** no painel do XAMPP, acesse o **phpMyAdmin** e execute o script SQL abaixo.
 
+4. **QRCODE, SCANNER, MAPA, GPS**
+* flutter pub add qr_flutter mobile_scanner flutter_map latlong2 geolocator
+
+5. **AndroidManifest**
+* <uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+
+6. **gps**
+* flutter pub add url_launcher
+
 ---
 
 ## 🗄️ Estrutura do Banco de Dados (SQL)
@@ -33,14 +50,16 @@ COLLATE utf8mb4_unicode_ci;
 USE PrivateGarage;
 
 -- Tabela de Usuários
-CREATE TABLE Users (
+CREATE TABLE users (
     Id INT AUTO_INCREMENT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
     Email VARCHAR(256) NOT NULL,
     PASS VARCHAR(255) NOT NULL,
     CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
     UpdatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 
     CONSTRAINT uq_email UNIQUE (Email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 
 -- Tabela de Veículos
 CREATE TABLE Cars (
@@ -49,7 +68,6 @@ CREATE TABLE Cars (
     MAKE VARCHAR(80) NOT NULL,
     MODEL VARCHAR(80) NOT NULL,
     YEAR INT NOT NULL,
-    Licence_Plate VARCHAR(10) NOT NULL,
     CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uq_Plate UNIQUE (Licence_Plate),
     CONSTRAINT FK_VEHICLES_USER 
@@ -69,3 +87,6 @@ CREATE TABLE Friends (
     CONSTRAINT fk_Friend FOREIGN KEY (IdFriend) REFERENCES Users(Id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ```
+ALTER TABLE users 
+ADD COLUMN Latitude DOUBLE NULL,
+ADD COLUMN Longitude DOUBLE NULL;
