@@ -18,10 +18,10 @@ class CarCard extends StatelessWidget {
           child: Icon(Icons.directions_car, color: Colors.white),
         ),
         title: Text(
-          '${car.brand.toUpperCase()} - ${car.model}',
+          car.brand.toUpperCase(),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        subtitle: Text('Ano: ${car.year} | Placa: ${car.plate.toUpperCase()}'),
+        subtitle: Text('Ano: ${car.year}'),
         trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
       ),
     );
